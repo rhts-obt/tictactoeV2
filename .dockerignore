@@ -1,0 +1,27 @@
+# Ignore for Docker/Railway build
+*.exe
+*.o
+*.obj
+*.log
+*.tmp
+
+# Development files
+.git/
+.vscode/
+.idea/
+*.md
+
+# Large audio files (optional - uncomment to reduce size)
+# web/audio/*.mp3
+# web/audio/*.mp4
+
+# Python folder (not needed)
+python/
+
+# Docker files (not needed in container)
+docker-compose.yml
+.railwayignore
+.dockerignore
+
+# Node modules if any
+node_modules/

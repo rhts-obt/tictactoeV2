@@ -1,0 +1,15 @@
+# Ignore unnecessary files for Railway deploy
+node_modules/
+*.exe
+*.o
+*.obj
+.git/
+.vscode/
+.idea/
+*.log
+*.tmp
+python/
+docker-compose.yml
+
+# Large audio files - exclude to reduce upload size
+web/audio/

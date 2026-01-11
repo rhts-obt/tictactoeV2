@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe (C++ Backend)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Righteous&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/snow.css">
+</head>
+
+<body>
+    <!-- Video Background -->
+    <video class="video-bg" autoplay muted loop playsinline>
+        <source src="audio/background.mp4" type="video/mp4">
+    </video>
+
+    <!-- Snow Effect -->
+    <div class="snow-container" id="snowContainer"></div>
+
+    <div class="app">
+        <!-- Screen 1: Main Menu -->
+        <div class="screen screen--menu active" data-screen="menu">
+            <div class="menu">
+                <h1 class="menu__title">
+                    <span class="title-x">TIC</span>
+                    <span class="title-tac">TAC</span>
+                    <span class="title-o">TOE</span>
+                </h1>
+                <p style="color: #888; font-size: 0.9rem; margin-bottom: 1.5rem;">🖥️ Powered by C++ Backend</p>
+
+                <div class="menu__buttons">
+                    <button class="btn btn--primary" data-mode="pvp">
+                        <span class="btn__icon">👥</span>
+                        <span class="btn__text">Play vs Friend</span>
+                    </button>
+                    <button class="btn btn--secondary" data-mode="pvc">
+                        <span class="btn__icon">🤖</span>
+                        <span class="btn__text">Play vs Computer</span>
+                    </button>
+                    <div style="display: flex; gap: 0.5rem; justify-content: center;">
+                        <button id="settingsBtn" class="btn btn--icon"
+                            style="background: rgba(255,255,255,0.1); width: 50px; justify-content: center;">
+                            ⚙️
+                        </button>
+                        <button id="muteBtn" class="btn btn--icon"
+                            style="background: rgba(255,255,255,0.1); width: 50px; justify-content: center;">
+                            🔊
+                        </button>
+                    </div>
+                </div>
+                <p class="menu__footer">v2.1</p>
+            </div>
+        </div>
+
+        <!-- Screen 2: Game Board -->
+        <div class="screen screen--game" data-screen="game">
+            <header class="game__header">
+                <button class="btn-back" id="backBtn">← Menu</button>
+                <div class="mode-badge" id="modeBadge">PvP</div>
+                <div class="score">
+                    <span class="score__x">X: <span id="scoreX">0</span></span>
+                    <span class="score__divider">|</span>
+                    <span class="score__o">O: <span id="scoreO">0</span></span>
+                </div>
+            </header>
+
+            <div class="game__turn">
+                <span id="turnIndicator">Giliran Player X</span>
+                <div class="turn-dot" id="turnDot"></div>
+            </div>
+
+            <div class="board" id="board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+                <svg class="win-line" id="winLine" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <line x1="0" y1="0" x2="100" y2="100" />
+                </svg>
+            </div>
+
+            <button class="btn btn--reset" id="resetBtn">🔄 Reset Game</button>
+        </div>
+
+        <!-- Screen 3: Game Over Overlay -->
+        <div class="overlay" id="overlay">
+            <div class="modal">
+                <h2 class="modal__title" id="modalTitle">🎉 Player X Wins!</h2>
+                <div class="modal__buttons">
+                    <button class="btn btn--primary" id="playAgainBtn">
+                        <span class="btn__icon">🔄</span>
+                        <span class="btn__text">Main Lagi</span>
+                    </button>
+                    <button class="btn btn--link" id="backToMenuBtn">Kembali ke Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="overlay settings-overlay" id="settingsOverlay">
+            <div class="modal settings-modal">
+                <h2 class="modal__title" style="margin-bottom: 1.5rem;">⚙️ Pengaturan</h2>
+
+                <div style="text-align: left; margin-bottom: 1.5rem;">
+                    <label style="color: #ccc; display: block; margin-bottom: 0.5rem;">Tingkat Kesulitan Bot:</label>
+                    <select id="difficultySelect"
+                        style="padding: 0.5rem; border-radius: 8px; border: none; background: #2c3e50; color: white; width: 100%; font-family: inherit;">
+                        <option value="easy">Easy (Gampang)</option>
+                        <option value="medium" selected>Medium (Sedang)</option>
+                        <option value="hard">Hard (Mustahil)</option>
+                    </select>
+                </div>
+
+                <div style="text-align: left; margin-bottom: 1.5rem;">
+                    <label style="color: #ccc; display: block; margin-bottom: 0.5rem;">
+                        🎵 Volume BGM: <span id="bgmVolLabel">40%</span>
+                    </label>
+                    <input type="range" id="bgmVolume" min="0" max="100" value="40"
+                        style="width: 100%; accent-color: #4ecdc4;">
+                </div>
+
+                <div style="text-align: left; margin-bottom: 1.5rem;">
+                    <label style="color: #ccc; display: block; margin-bottom: 0.5rem;">
+                        🔊 Volume SFX: <span id="sfxVolLabel">50%</span>
+                    </label>
+                    <input type="range" id="sfxVolume" min="0" max="100" value="50"
+                        style="width: 100%; accent-color: #ff6b6b;">
+                </div>
+
+                <button class="btn btn--primary" id="closeSettingsBtn" style="width: 100%;">
+                    <span class="btn__text">Tutup</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript files for C++ Backend -->
+    <script src="js/audio.js"></script>
+    <script src="js/game_api.js"></script>
+    <script src="js/app_api.js"></script>
+    <script src="js/snow.js"></script>
+</body>
+
+</html>

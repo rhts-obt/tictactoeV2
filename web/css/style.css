@@ -1,0 +1,466 @@
+/* ==================== CSS VARIABLES ==================== */
+:root {
+    /* Colors - Dark Theme */
+    --bg-primary: #0f0f1a;
+    --bg-secondary: #1a1a2e;
+    --bg-tertiary: #252542;
+    --bg-hover: #2d2d4a;
+
+    --accent-x: #ff6b6b;
+    --accent-o: #4ecdc4;
+    --accent-glow-x: rgba(255, 107, 107, 0.3);
+    --accent-glow-o: rgba(78, 205, 196, 0.3);
+
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0b8;
+    --text-muted: #6b6b80;
+
+    --win-line: #ffd93d;
+    --gradient-primary: linear-gradient(135deg, var(--accent-x), var(--accent-o));
+
+    /* Typography */
+    --font-primary: 'Outfit', sans-serif;
+    --font-display: 'Righteous', cursive;
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 50%;
+
+    /* Sizing */
+    --cell-size: min(90px, 26vw);
+    --board-gap: 10px;
+}
+
+/* ==================== RESET & BASE ==================== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ==================== VIDEO BACKGROUND ==================== */
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* Dark overlay on video for readability */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 15, 26, 0.75);
+    z-index: -1;
+}
+
+/* ==================== APP CONTAINER ==================== */
+.app {
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==================== SCREENS ==================== */
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    animation: fadeIn 0.3s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== MAIN MENU ==================== */
+.menu {
+    text-align: center;
+    width: 100%;
+}
+
+.menu__title {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    margin-bottom: var(--spacing-2xl);
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    animation: float 3s ease-in-out infinite;
+}
+
+.title-x { color: var(--accent-x); text-shadow: 0 0 20px var(--accent-glow-x); }
+.title-tac { color: var(--text-primary); }
+.title-o { color: var(--accent-o); text-shadow: 0 0 20px var(--accent-glow-o); }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.menu__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.menu__footer {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-primary);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn--primary {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.btn--primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+.btn--secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--bg-tertiary);
+}
+
+.btn--secondary:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--accent-o);
+}
+
+.btn--reset {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: 0.95rem;
+    margin-top: var(--spacing-xl);
+}
+
+.btn--reset:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.btn--link {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    cursor: pointer;
+    padding: var(--spacing-sm);
+}
+
+.btn--link:hover {
+    color: var(--text-primary);
+}
+
+.btn__icon {
+    font-size: 1.3rem;
+}
+
+/* ==================== GAME HEADER ==================== */
+.game__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--bg-tertiary);
+}
+
+.btn-back {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+}
+
+.btn-back:hover {
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+}
+
+.mode-badge {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.score {
+    display: flex;
+    gap: var(--spacing-sm);
+    font-weight: 600;
+}
+
+.score__x { color: var(--accent-x); }
+.score__o { color: var(--accent-o); }
+.score__divider { color: var(--text-muted); }
+
+/* ==================== TURN INDICATOR ==================== */
+.game__turn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.turn-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+    background: var(--accent-x);
+    animation: pulse 1s ease infinite;
+}
+
+.turn-dot.o {
+    background: var(--accent-o);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+/* ==================== GAME BOARD ==================== */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, var(--cell-size));
+    grid-template-rows: repeat(3, var(--cell-size));
+    gap: var(--board-gap);
+    position: relative;
+}
+
+.cell {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.cell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.cell:not(.filled):hover::before {
+    opacity: 0.1;
+}
+
+.cell:not(.filled):hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px var(--accent-glow-x);
+}
+
+.cell.x {
+    color: var(--accent-x);
+    text-shadow: 0 0 15px var(--accent-glow-x);
+}
+
+.cell.o {
+    color: var(--accent-o);
+    text-shadow: 0 0 15px var(--accent-glow-o);
+}
+
+.cell.filled {
+    cursor: not-allowed;
+}
+
+.cell.winning {
+    animation: winPulse 0.5s ease infinite alternate;
+}
+
+@keyframes winPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+/* Pop-in animation for symbols */
+.cell.x::after,
+.cell.o::after {
+    animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes popIn {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+/* ==================== WIN LINE ==================== */
+.win-line {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.win-line.show {
+    opacity: 1;
+}
+
+.win-line line {
+    stroke: var(--win-line);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 150;
+    stroke-dashoffset: 150;
+    filter: drop-shadow(0 0 10px var(--win-line));
+}
+
+.win-line.show line {
+    animation: drawLine 0.5s ease forwards;
+}
+
+@keyframes drawLine {
+    to { stroke-dashoffset: 0; }
+}
+
+/* ==================== OVERLAY & MODAL ==================== */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 15, 26, 0.9);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    background: var(--bg-secondary);
+    padding: var(--spacing-2xl);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    border: 1px solid var(--bg-tertiary);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.overlay.show .modal {
+    transform: scale(1);
+}
+
+.modal__title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    margin-bottom: var(--spacing-xl);
+}
+
+.modal__title.x { color: var(--accent-x); }
+.modal__title.o { color: var(--accent-o); }
+.modal__title.draw { color: var(--text-muted); }
+
+.modal__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (min-width: 480px) {
+    :root {
+        --cell-size: 100px;
+    }
+    
+    .menu__title {
+        font-size: 4rem;
+    }
+}
+
+@media (min-width: 768px) {
+    :root {
+        --cell-size: 110px;
+    }
+}

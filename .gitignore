@@ -1,0 +1,18 @@
+# Build artifacts
+*.exe
+*.o
+*.obj
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+*.tmp
+
+# Python (not needed for C++ version)
+python/
+
+# Node
+node_modules/
